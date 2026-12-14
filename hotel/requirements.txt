@@ -2,6 +2,7 @@ asgiref==3.13.0
 crispy-bootstrap5==2026.9
 crispy-forms-bootstrap2==2024.1
 Django==6.1.4
+django-cors-headers==4.9.0
 django-crispy-forms==2.7
 django-multiselectfield==1.0.1
 djangorestframework==3.18.3
