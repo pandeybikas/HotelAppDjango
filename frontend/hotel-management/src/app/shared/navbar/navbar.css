@@ -1,0 +1,13 @@
+.nav-link  {
+    color: black;
+    font-size: 18px;
+    font-weight: 500;
+    font-family : poppins;
+  }
+  .nav-link:hover {
+    color : green;
+  }
+  .nav-link.active:hover {
+    color: green;
+
+  }

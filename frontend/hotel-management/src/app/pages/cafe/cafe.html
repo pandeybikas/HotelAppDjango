@@ -1,0 +1,48 @@
+<section class="cafe-page container py-4 py-md-5">
+  <header class="cafe-header mb-4">
+    <p class="eyebrow mb-2">LOCAL FAVORITES</p>
+    <h1 class="mb-2">Cafe suggestions</h1>
+    <p class="intro mb-0">Places recommended by fellow travelers.</p>
+  </header>
+
+  @if (isLoading) {
+    <p class="status-message" role="status">Loading cafe suggestions…</p>
+  } @else if (errorMessage) {
+    <div class="status-message error-message" role="alert">
+      <p class="mb-3">{{ errorMessage }}</p>
+      <button class="btn btn-success" type="button" (click)="loadCafes()">Try again</button>
+    </div>
+  } @else if (cafes.length === 0) {
+    <p class="status-message">No cafe suggestions yet.</p>
+  } @else {
+    <div class="cafe-grid">
+      @for (cafe of cafes; track cafe.id) {
+        <article class="cafe-card">
+          @if (getCafeImageUrl(cafe.cafe_image); as imageUrl) {
+            <img class="cafe-image" [src]="imageUrl" [alt]="cafe.cafe_name || 'Cafe'" loading="lazy">
+          } @else {
+            <div class="cafe-image image-placeholder" aria-hidden="true">Cafe</div>
+          }
+
+          <div class="cafe-content">
+            <h2>{{ cafe.cafe_name || 'Unnamed cafe' }}</h2>
+            @if (cafe.speciality) {
+              <p class="speciality">{{ cafe.speciality }}</p>
+            }
+            @if (cafe.about) {
+              <p>{{ cafe.about }}</p>
+            }
+            @if (cafe.address) {
+              <p class="address">{{ cafe.address }}</p>
+            }
+            @if (cafe.feeder_name) {
+              <p class="suggested-by">Suggested by {{ cafe.feeder_name }}</p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  <a class="btn btn-success mt-4" href="#">Suggest a cafe</a>
+</section>
