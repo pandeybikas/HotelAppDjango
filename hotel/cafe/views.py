@@ -14,13 +14,13 @@ class CafeListAPIView(APIView):
         serializer= CafeSerializer(cafes, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
-# # Create your views here.
-# def cafelist(request):
-#     all_cafe = Cafe.objects.all()
-#     context = {
-#         'all_cafe' : all_cafe
-#     }
-#     return render(request, 'cafe-list.html', context)
+# Create your views here.
+def cafelist(request):
+    all_cafe = Cafe.objects.all()
+    context = {
+        'all_cafe' : all_cafe
+    }
+    return render(request, 'cafe-list.html', context)
 
 class CafeAddToList(APIView):
     def post(self, request):
@@ -29,16 +29,16 @@ class CafeAddToList(APIView):
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
 
-# # @login_required(login_url='login')
-# def addCafe(request):
-#     form = CafeModelForm()
-#     if request.method == "POST":
-#         form = CafeModelForm(request.POST, request.FILES)
-#         if form.is_valid():
-#             form.save()
-#             return redirect('home')
+@login_required(login_url='login')
+def addCafe(request):
+    form = CafeModelForm()
+    if request.method == "POST":
+        form = CafeModelForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
     
-#     context ={
-#         'form' : form
-#     }
-#     return render(request, 'add-cafe.html', context)
+    context ={
+        'form' : form
+    }
+    return render(request, 'add-cafe.html', context)
