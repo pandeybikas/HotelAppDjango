@@ -72,7 +72,9 @@
             <div class="carousel-inner">
                 {% for cafe in cafe_obj %}
               <div class="carousel-item active" data-bs-interval="10000">
+                {% if cafe.cafe_image %}
                 <img src="{{cafe.cafe_image.url}}" style="width: 100%; height: 450px; opacity:1;">
+                {% endif %}
                 <div class="carousel-caption d-none d-md-block">
                   <h4 style="color:white">{{cafe.cafe_name}}</h4>
                   <b  style="color:white">" {{cafe.about | truncatechars:60}}...</b>
