@@ -13,7 +13,7 @@ def index(request):
     city_obj = Location.objects.all()
     cafe_obj = Cafe.objects.all()
     all_blog = Blog.objects.all()
-    all_menu = Menu.objects.raw(" select * from home_menu group by item ")
+    all_menu = Menu.objects.order_by('item', 'id').distinct('item')
     page_obj=  Hotel.objects.all()
 
     paginator = Paginator(page_obj, 3)
