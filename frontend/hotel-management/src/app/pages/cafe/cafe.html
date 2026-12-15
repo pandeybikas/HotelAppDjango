@@ -5,18 +5,18 @@
     <p class="intro mb-0">Places recommended by fellow travelers.</p>
   </header>
 
-  @if (isLoading) {
+  @if (isLoading()) {
     <p class="status-message" role="status">Loading cafe suggestions…</p>
-  } @else if (errorMessage) {
+  } @else if (errorMessage()) {
     <div class="status-message error-message" role="alert">
-      <p class="mb-3">{{ errorMessage }}</p>
+      <p class="mb-3">{{ errorMessage() }}</p>
       <button class="btn btn-success" type="button" (click)="loadCafes()">Try again</button>
     </div>
-  } @else if (cafes.length === 0) {
+  } @else if (cafes().length === 0) {
     <p class="status-message">No cafe suggestions yet.</p>
   } @else {
     <div class="cafe-grid">
-      @for (cafe of cafes; track cafe.id) {
+      @for (cafe of cafes(); track cafe.id) {
         <article class="cafe-card">
           @if (getCafeImageUrl(cafe.cafe_image); as imageUrl) {
             <img class="cafe-image" [src]="imageUrl" [alt]="cafe.cafe_name || 'Cafe'" loading="lazy">
