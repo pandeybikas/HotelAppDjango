@@ -6,7 +6,7 @@ class Profile(models.Model):
     fullName = models.CharField(max_length=100, null=True)
     phone = models.CharField(max_length=100, null=True)
     address = models.TextField(null=True)
-    image = models.ImageField(upload_to='media', null=True)
+    image = models.ImageField(upload_to='', null=True)
 
     def __str__(self):
         return self.user.username

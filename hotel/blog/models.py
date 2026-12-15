@@ -13,12 +13,12 @@ Tag = (
 class Blog(models.Model):
     title = models.CharField(max_length=100, null= True)
     slug = models.SlugField(null=True)
-    image = models.ImageField(upload_to='media', null=True)
+    image = models.ImageField(upload_to='', null=True)
     desc= models.TextField(null=True)
     tag = MultiSelectField(max_length=100, null=True, choices= Tag)
     author = models.CharField(max_length=100, null=True)
     author_bio = models.TextField(null=True)
-    author_pic = models.ImageField(upload_to='media', null=True)
+    author_pic = models.ImageField(upload_to='', null=True)
     publish_date = models.DateField(auto_now=False, auto_now_add=False, null=True)
     approved = models.BooleanField(null=True)
 

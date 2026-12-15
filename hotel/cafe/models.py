@@ -3,7 +3,7 @@ from django.db import models
 # Create your models here.
 class Cafe(models.Model):
     cafe_name = models.CharField(max_length=100, null=True)
-    cafe_image = models.ImageField(upload_to='media', null=True)
+    cafe_image = models.ImageField(upload_to='', null=True)
     address= models.TextField(null=True)
     about =models.TextField(null=True)
     speciality = models.CharField(max_length=100, null=True, choices=(
